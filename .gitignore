@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.log
+.venv/
+vendor/splix/optimized/
+vendor/splix/.deps/
+vendor/splix/.defs.mk
