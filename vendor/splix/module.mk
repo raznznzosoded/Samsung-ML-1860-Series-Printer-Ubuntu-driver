@@ -48,7 +48,11 @@ endif
 ifneq ($(DISABLE_JBIG),0)
 CXXFLAGS		+= -DDISABLE_JBIG
 else
+ifneq ($(ML1860_NIXOS_BUILD),)
+rastertoqpdl_LIBS	+= -ljbig85 -lcups
+else
 rastertoqpdl_LIBS	+= -ljbig -lcups
+endif
 endif
 ifneq ($(DISABLE_BLACKOPTIM),0)
 CXXFLAGS		+= -DDISABLE_BLACKOPTIM

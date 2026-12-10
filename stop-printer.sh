@@ -1,6 +1,9 @@
 #!/bin/sh
 set -eu
-cd "$(dirname "$0")"
+APP_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+. "$APP_DIR/nixos-env.sh"
+ml1860_enter_nixos_shell "$@"
+cd "$APP_DIR"
 exec python3 - <<'PY'
 import os
 import signal

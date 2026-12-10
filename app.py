@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent
 TOKEN = secrets.token_urlsafe(32)
 MAX_UPLOAD = 30 * 1024 * 1024
 DRIVER = ROOT / "driver"
+DRIVER_BINARY = Path(os.environ.get("ML1860_QPDL_DRIVER", DRIVER / "rastertoqpdl-ml1865"))
 PAPERS = {"A4": (210, 297), "A5": (148, 210), "A6": (105, 148)}
 warnings.simplefilter("error", Image.DecompressionBombWarning)
 
@@ -194,7 +195,7 @@ class Handler(BaseHTTPRequestHandler):
                     env = os.environ.copy()
                     env["PPD"] = str(ppd)
                     with spl.open("wb") as output:
-                        subprocess.run([str(DRIVER / "rastertoqpdl-ml1865"), "1", "photo-printer",
+                        subprocess.run([str(DRIVER_BINARY), "1", "photo-printer",
                                         "Photo", "1", f"PageSize={paper}", str(raster)],
                                        env=env, stdout=output, stderr=subprocess.PIPE,
                                        check=True, timeout=120)
